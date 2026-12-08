@@ -1,0 +1,6 @@
+{
+  "name": "Russian Master AI",
+  "description": "O'zbek tilida rus tilini noldan yuqori darajagacha o'rgatuvchi bepul AI ustoz, grammatika, lug'at, PDF darslik va abituriyent tayyorgarlik platformasi.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

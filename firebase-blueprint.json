@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or applicant learning profile and aggregated progress.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["student", "abituriyent", "admin"] },
+        "level": { "type": "string", "enum": ["beginner", "elementary", "intermediate", "upper_intermediate", "advanced"] },
+        "dailyGoalMinutes": { "type": "integer" },
+        "reminderTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+        "learningGoal": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "onboardingCompleted": { "type": "boolean" },
+        "diagnosticScore": { "type": "integer" },
+        "points": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "minLength": 0, "maxLength": 16 },
+        "completedLessonIds": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "level", "dailyGoalMinutes", "reminderTime", "onboardingCompleted", "points", "streakDays", "completedLessonIds", "weakTopics", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "VocabProgress": {
+      "title": "VocabProgress",
+      "description": "Spaced repetition state for a single Russian vocabulary item.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "russian": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "uzbek": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "partOfSpeech": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "exampleRu": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "exampleUz": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "repetitions": { "type": "integer" },
+        "lapses": { "type": "integer" },
+        "nextReviewDate": { "type": "string", "minLength": 8, "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "wordId", "russian", "uzbek", "partOfSpeech", "exampleRu", "exampleUz", "easeFactor", "intervalDays", "repetitions", "lapses", "nextReviewDate", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "User progress on a grammar or textbook lesson.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "currentStep": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "score": { "type": "integer" },
+        "homeworkText": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "homeworkFeedback": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "lessonId", "topicTitle", "currentStep", "completed", "score", "createdAt", "updatedAt"]
+    },
+    "TestResult": {
+      "title": "TestResult",
+      "description": "Completed test or abituriyent mock examination score.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["diagnostic", "grammar", "vocab", "mixed", "abituriyent", "daily_19"] },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "mode", "topicId", "topicTitle", "totalQuestions", "correctCount", "scorePercent", "weakTopics", "durationSeconds", "createdAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily discipline and 19:00 Tashkent check-in record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "minutesStudied": { "type": "integer" },
+        "wordsReviewed": { "type": "integer" },
+        "lessonsCompleted": { "type": "integer" },
+        "checkInCompleted": { "type": "boolean" },
+        "pointsEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateStr", "minutesStudied", "wordsReviewed", "lessonsCompleted", "checkInCompleted", "pointsEarned", "createdAt", "updatedAt"]
+    },
+    "TextbookMeta": {
+      "title": "TextbookMeta",
+      "description": "Metadata and detected table of contents for an uploaded PDF textbook.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "totalPages": { "type": "integer" },
+        "isScanned": { "type": "boolean" },
+        "toc": { "type": "array" },
+        "completedChapters": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "fileName", "totalPages", "isScanned", "toc", "completedChapters", "createdAt", "updatedAt"]
+    },
+    "TextbookChunk": {
+      "title": "TextbookChunk",
+      "description": "Batched extracted pages of an uploaded PDF textbook.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startPage": { "type": "integer" },
+        "endPage": { "type": "integer" },
+        "pages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "bookId", "startPage", "endPage", "pages", "createdAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Saved AI tutor message history item.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "citedPages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "content", "citedPages", "createdAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Platform-wide course created by administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced", "abituriyent"] },
+        "language": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "published": { "type": "boolean" },
+        "orderIndex": { "type": "integer" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "level", "language", "published", "orderIndex", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CustomLesson": {
+      "title": "CustomLesson",
+      "description": "Admin-managed supplementary lesson.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "explanationUz": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "ruleUz": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "published": { "type": "boolean" },
+        "orderIndex": { "type": "integer" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "title", "explanationUz", "ruleUz", "published", "orderIndex", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ErrorReport": {
+      "title": "ErrorReport",
+      "description": "Student-reported error or feedback reviewed by admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "section": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "section", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and learning metrics isolated per user."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII such as email."
+    },
+    "/users/{userId}/vocabProgress/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabProgress" },
+      "description": "User vocabulary spaced-repetition items."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "User grammar and textbook lesson states."
+    },
+    "/users/{userId}/testResults/{resultId}": {
+      "schema": { "$ref": "#/entities/TestResult" },
+      "description": "User test and mock exam history."
+    },
+    "/users/{userId}/dailyLogs/{dateStr}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily Tashkent study and 19:00 check-in logs."
+    },
+    "/users/{userId}/textbooks/{bookId}": {
+      "schema": { "$ref": "#/entities/TextbookMeta" },
+      "description": "Uploaded PDF textbook metadata and table of contents."
+    },
+    "/users/{userId}/textbooks/{bookId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/TextbookChunk" },
+      "description": "Extracted page chunks for RAG retrieval."
+    },
+    "/users/{userId}/chatHistory/{msgId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "AI tutor conversation history."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Admin-managed courses visible to verified learners when published."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CustomLesson" },
+      "description": "Admin-managed supplementary lessons visible when published."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ErrorReport" },
+      "description": "User error reports managed by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator role registry."
+    }
+  }
+}
