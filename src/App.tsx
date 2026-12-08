@@ -49,9 +49,9 @@ export default function App() {
     startAyah: number;
     endAyah: number;
   }>({
-    surahNumber: 1,
+    surahNumber: 78,
     startAyah: 1,
-    endAyah: 7,
+    endAyah: 40,
   });
 
   useEffect(() => {
